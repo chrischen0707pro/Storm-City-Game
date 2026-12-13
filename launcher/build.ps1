@@ -1,3 +1,7 @@
 # Builds "Storm City.exe" with the C# compiler that comes with Windows.
+# -Test makes a copy that reads pretend updates from this PC (localhost) instead of GitHub.
+param([switch]$Test)
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /platform:anycpu /optimize+ "/win32icon:$here\icon.ico" /r:System.Windows.Forms.dll /r:System.Drawing.dll "/out:$here\Storm City.exe" "$here\Launcher.cs"
+$out = "$here\Storm City.exe"; $extra = @()
+if ($Test) { $out = "$here\test\Storm City.exe"; $extra = '/define:TEST'; New-Item -ItemType Directory -Force "$here\test" | Out-Null }
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /platform:anycpu /optimize+ $extra "/win32icon:$here\icon.ico" /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Web.Extensions.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll "/out:$out" "$here\Launcher.cs" "$here\Updater.cs"

@@ -1,22 +1,29 @@
-// Storm City launcher. It starts the game, checks that Steam is open and can add a desktop shortcut.
-// It makes no internet connections and stores no keys or personal information.
+// Storm City launcher. It starts the game, gets updates, checks that Steam is open and can add a desktop shortcut.
+// The only internet use is reading the public GitHub page for updates (Updater.cs). It has no keys and stores nothing personal.
 using System;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Reflection;
+using System.Threading;
 using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Storm City")]
 [assembly: AssemblyProduct("Storm City")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
 
 class Launcher : Form
 {
     static readonly string Root = AppDomain.CurrentDomain.BaseDirectory;
     static readonly string GameExe = Path.Combine(Root, "Game", "StormCity.exe");
     readonly Label status = new Label();
-    readonly Timer timer = new Timer();
+    readonly Label news = new Label();
+    readonly ProgressBar bar = new ProgressBar();
+    readonly Button play;
+    readonly Button skip;
+    readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
+    Release release;
+    bool updating;
 
     [STAThread]
     static void Main(string[] args)
@@ -24,13 +31,23 @@ class Launcher : Form
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
         if (Array.IndexOf(args, "--shortcut") >= 0) { MakeShortcut(); return; }
-        Application.Run(new Launcher());
+        using (Mutex one = new Mutex(false, "StormCityLauncher"))
+        {
+            // After an update the old launcher may need a moment to close.
+            bool mine;
+            try { mine = one.WaitOne(Array.IndexOf(args, "--updated") >= 0 ? 10000 : 0); }
+            catch (AbandonedMutexException) { mine = true; }
+            if (!mine) { MessageBox.Show("The launcher is already open.", "Storm City"); return; }
+            Updater.CleanUp();
+            Application.Run(new Launcher());
+            one.ReleaseMutex();
+        }
     }
 
     Launcher()
     {
         Text = "Storm City";
-        ClientSize = new Size(460, 330);
+        ClientSize = new Size(460, 396);
         FormBorderStyle = FormBorderStyle.FixedSingle;
         MaximizeBox = false;
         StartPosition = FormStartPosition.CenterScreen;
@@ -44,21 +61,104 @@ class Launcher : Form
         status.Font = new Font("Segoe UI", 10);
         Controls.Add(status);
 
-        Button play = AddButton("Play", 136, 62, Color.FromArgb(255, 217, 89), Color.FromArgb(30, 30, 30), 16);
-        play.Click += delegate { Play(); };
-        Button cut = AddButton("Add desktop shortcut", 212, 40, Color.FromArgb(62, 70, 90), Color.White, 10);
+        news.SetBounds(30, 128, 400, 24);
+        news.Font = new Font("Segoe UI", 10);
+        news.ForeColor = Color.FromArgb(175, 184, 205);
+        Controls.Add(news);
+        bar.SetBounds(30, 154, 400, 8);
+        bar.Visible = false;
+        Controls.Add(bar);
+
+        play = AddButton("Play", 170, 62, Color.FromArgb(255, 217, 89), Color.FromArgb(30, 30, 30), 16);
+        play.Click += delegate { if (release == null) Play(); else StartUpdate(); };
+        skip = AddButton("Play without updating", 240, 32, BackColor, Color.FromArgb(175, 184, 205), 9);
+        skip.Visible = false;
+        skip.Click += delegate { Play(); };
+        Button cut = AddButton("Add desktop shortcut", 282, 40, Color.FromArgb(62, 70, 90), Color.White, 10);
         cut.Click += delegate
         {
             try { MakeShortcut(); MessageBox.Show(this, "Storm City is now on your desktop.", "Storm City"); }
             catch (Exception e) { MessageBox.Show(this, "Could not add the shortcut.\n\n" + e.Message, "Storm City"); }
         };
-        Button quit = AddButton("Close", 264, 40, Color.FromArgb(62, 70, 90), Color.White, 10);
+        Button quit = AddButton("Close", 334, 40, Color.FromArgb(62, 70, 90), Color.White, 10);
         quit.Click += delegate { Close(); };
 
         timer.Interval = 2000;
         timer.Tick += delegate { ShowSteam(); };
         timer.Start();
         ShowSteam();
+
+        news.Text = "Version " + Updater.Installed() + ". Looking for updates...";
+        Shown += delegate { Run(LookForUpdate); };
+        FormClosing += delegate(object o, FormClosingEventArgs e)
+        {
+            if (!updating) return;
+            if (MessageBox.Show(this, "The update is not finished. Stop it and keep the old version?", "Storm City", MessageBoxButtons.YesNo) == DialogResult.Yes) Updater.Cancel = true;
+            e.Cancel = updating;
+        };
+    }
+
+    static void Run(ThreadStart work)
+    {
+        Thread t = new Thread(work);
+        t.IsBackground = true;
+        t.Start();
+    }
+
+    void OnScreen(Action a)
+    {
+        try { BeginInvoke(a); } catch (InvalidOperationException) { }
+    }
+
+    void LookForUpdate()
+    {
+        Release found = null; bool failed = false;
+        try { found = Updater.Check(); } catch { failed = true; }
+        OnScreen(delegate
+        {
+            string v = "Version " + Updater.Installed() + ". ";
+            if (failed) news.Text = v + "Could not look for updates.";
+            else if (found == null) news.Text = v + "You have the newest version.";
+            else
+            {
+                release = found;
+                news.Text = v + "Version " + found.Version + " is out (" + found.Size / 1000000 + " MB).";
+                play.Text = "Update to " + found.Version;
+                skip.Visible = true;
+            }
+        });
+    }
+
+    void StartUpdate()
+    {
+        updating = true;
+        Updater.Cancel = false;
+        play.Enabled = false; skip.Visible = false;
+        bar.Value = 0; bar.Visible = true;
+        play.Text = "Updating...";
+        Release r = release;
+        Run(delegate
+        {
+            Exception bad = null;
+            try { Updater.Install(r, delegate(int p, string t) { OnScreen(delegate { bar.Value = Math.Max(0, Math.Min(100, p)); news.Text = t; }); }); }
+            catch (Exception e) { bad = e; }
+            OnScreen(delegate { UpdateDone(bad); });
+        });
+    }
+
+    void UpdateDone(Exception bad)
+    {
+        updating = false;
+        if (bad == null)
+        {
+            try { Updater.Restart(); } catch { MessageBox.Show(this, "The update is done. Open Storm City again.", "Storm City"); }
+            Close();
+            return;
+        }
+        bar.Visible = false; play.Enabled = true; skip.Visible = true;
+        play.Text = "Update to " + release.Version;
+        news.Text = "Version " + Updater.Installed() + ". The update did not finish.";
+        if (!(bad is OperationCanceledException)) MessageBox.Show(this, "The update did not finish. You can still play the version you have.\n\n" + bad.Message, "Storm City");
     }
 
     void AddLabel(string text, int x, int y, float size, Color color)

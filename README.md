@@ -13,6 +13,10 @@ A storm chasing game for Windows. Drive through the city, track storms on the ra
 
 The launcher is not signed, so Windows may say it does not recognise it. Only continue if you got it from this page.
 
+## Updates
+
+The launcher checks this page for a newer version each time you open it. Press **Update** to get it, and your saves are kept. Version 1.0 cannot do this, so download the newest version once by hand.
+
 ## Play with friends
 
 1. Everyone opens Steam and signs in. A free account is enough, and you do not need to buy anything.
