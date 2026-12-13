@@ -1,0 +1,26 @@
+# Storm City
+
+A storm chasing game for Windows. Drive through the city, track storms on the radar and get close to tornadoes, alone or with up to 8 players.
+
+## Download and play
+
+1. Open **Releases** on this page and download `Storm-City-Game.zip`.
+2. Right-click the zip and choose **Extract All**.
+3. Open the folder and run **Storm City.exe**.
+4. Press **Add desktop shortcut** if you want an icon on your desktop, then press **Play**.
+
+The launcher is not signed, so Windows may say it does not recognise it. Only continue if you got it from this page.
+
+## Play with friends
+
+1. Everyone opens Steam and signs in. A free account is enough, and you do not need to buy anything.
+2. The host starts or loads a save and chooses **Play with friends**.
+3. The host presses **Tab** and shares the 7 character code.
+4. Friends choose **Join a friend** and type the code.
+
+Steam shows the game as "Spacewar". That is Valve's test name for games that are not on the Steam store.
+Everyone needs the same version of the game.
+
+## What is in this repo
+
+Only the launcher's source code and this guide. The game is in Releases. There are no API keys or passwords here.

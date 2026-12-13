@@ -1,0 +1,8 @@
+# Only the launcher source and guides belong in this repo. The game itself is a Release download.
+*
+!.gitignore
+!README.md
+!launcher/
+!launcher/Launcher.cs
+!launcher/build.ps1
+!launcher/icon.ico
