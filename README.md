@@ -4,9 +4,9 @@ A storm chasing game for Windows. Drive through the city, track storms on the ra
 
 ## Download and play
 
-> The game download is being built and is not up yet. Check Releases soon.
+**[Download Storm City](https://github.com/chrischen0707pro/Storm-City-Game/releases/latest/download/Storm-City-Game.zip)** (417 MB)
 
-1. Open **Releases** on this page and download `Storm-City-Game.zip`.
+1. Click the download link above.
 2. Right-click the zip and choose **Extract All**.
 3. Open the folder and run **Storm City.exe**.
 4. Press **Add desktop shortcut** if you want an icon on your desktop, then press **Play**.
