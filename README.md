@@ -4,7 +4,7 @@ A storm chasing game for Windows. Drive through the city, track storms on the ra
 
 ## Download and play
 
-**[Download Storm City](https://github.com/chrischen0707pro/Storm-City-Game/releases/latest/download/Storm-City-Game.zip)** (417 MB)
+**[Download Storm City](https://github.com/chrischen0707pro/Storm-City-Game/releases/latest/download/Storm-City-Game.zip)** (422 MB)
 
 1. Click the download link above.
 2. Right-click the zip and choose **Extract All**.
@@ -16,6 +16,8 @@ The launcher is not signed, so Windows may say it does not recognise it. Only co
 ## Updates
 
 The launcher checks this page for a newer version each time you open it. Press **Update** to get it, and your saves are kept. Version 1.0 cannot do this, so download the newest version once by hand.
+
+Since version 1.2 you can pick your name and choose any released version under **Game version**. Everyone who plays together needs the same version.
 
 ## Play with friends
 

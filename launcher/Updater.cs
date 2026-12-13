@@ -16,15 +16,22 @@ class Release
     public string Url;
     public string Sha256;
     public long Size;
+    public bool Newest;
+    public override string ToString()
+    {
+        string note = Newest ? "newest" : "";
+        if (Version.Equals(Updater.Installed())) note += (note == "" ? "" : ", ") + "installed";
+        return "Version " + Version + (note == "" ? "" : "  (" + note + ")");
+    }
 }
 
 static class Updater
 {
 #if TEST
-    const string Api = "http://localhost:8765/latest.json";
+    const string Api = "http://localhost:8765/releases.json";
     const string DownloadStart = "http://localhost:8765/";
 #else
-    const string Api = "https://api.github.com/repos/chrischen0707pro/Storm-City-Game/releases/latest";
+    const string Api = "https://api.github.com/repos/chrischen0707pro/Storm-City-Game/releases?per_page=30";
     const string DownloadStart = "https://github.com/chrischen0707pro/Storm-City-Game/releases/download/";
 #endif
     const string ZipName = "Storm-City-Game.zip";
@@ -36,7 +43,20 @@ static class Updater
     static readonly string Work = Path.Combine(Root, "_update");
     static readonly string OldLauncher = Path.Combine(Root, "Storm City.old.exe");
 
+    // Remembers that the player chose an older version, so the launcher does not push the newest one every time.
+    static readonly string Kept = Path.Combine(Root, "keep_version.txt");
+
     public static volatile bool Cancel;
+
+    public static bool KeepInstalled()
+    {
+        try { return Version.Parse(File.ReadAllText(Kept).Trim()).Equals(Installed()); } catch { return false; }
+    }
+
+    static void Remember(Release r)
+    {
+        try { if (r.Newest) File.Delete(Kept); else File.WriteAllText(Kept, r.Version.ToString()); } catch { }
+    }
 
     public static Version Installed()
     {
@@ -71,15 +91,27 @@ static class Updater
         return q;
     }
 
-    // Returns the newer version, or null when this one is up to date.
-    public static Release Check()
+    // Every version that can be downloaded, newest first.
+    public static List<Release> All()
     {
         string json;
         using (WebResponse a = Ask(Api).GetResponse())
         using (StreamReader s = new StreamReader(a.GetResponseStream())) json = s.ReadToEnd();
-        Dictionary<string, object> d = new JavaScriptSerializer().Deserialize<Dictionary<string, object>>(json);
+        List<Release> all = new List<Release>();
+        foreach (Dictionary<string, object> d in new JavaScriptSerializer { MaxJsonLength = 20000000 }.Deserialize<List<Dictionary<string, object>>>(json))
+        {
+            // One odd entry on the page must not hide the others.
+            try { Release r = Read(d); if (r != null) all.Add(r); } catch { }
+        }
+        all.Sort(delegate(Release a, Release b) { return b.Version.CompareTo(a.Version); });
+        if (all.Count > 0) all[0].Newest = true;
+        return all;
+    }
+
+    static Release Read(Dictionary<string, object> d)
+    {
+        if ((bool)d["draft"] || (bool)d["prerelease"]) return null;
         Version v = Version.Parse(((string)d["tag_name"]).TrimStart('v'));
-        if (v <= Installed()) return null;
         foreach (object o in (System.Collections.IEnumerable)d["assets"])
         {
             Dictionary<string, object> f = (Dictionary<string, object>)o;
@@ -114,7 +146,7 @@ static class Updater
     {
         if (GameRunning()) throw new Exception("Close the game first, then try again.");
         DriveInfo drive = new DriveInfo(Path.GetPathRoot(Root));
-        if (drive.AvailableFreeSpace < r.Size * 3) throw new Exception("There is not enough free space. The update needs about " + (r.Size * 3 / 1000000) + " MB.");
+        if (drive.AvailableFreeSpace < r.Size * 3) throw new Exception("There is not enough free space. This version needs about " + (r.Size * 3 / 1000000) + " MB.");
         TryDelete(Work);
         Directory.CreateDirectory(Work);
         try
@@ -130,12 +162,15 @@ static class Updater
             string fresh = Path.Combine(Work, "new");
             Unpack(zip, fresh, say);
             string pack = Path.Combine(fresh, "Storm-City-Game");
-            if (!File.Exists(Path.Combine(pack, "Game", "StormCity.exe")) || !File.Exists(Path.Combine(pack, "Game", "version.txt")) || !File.Exists(Path.Combine(pack, LauncherName)))
+            if (!File.Exists(Path.Combine(pack, "Game", "StormCity.exe")) || !File.Exists(Path.Combine(pack, LauncherName)))
                 throw new Exception("The download is missing some files.");
+            // Version 1.0 did not say which version it was.
+            File.WriteAllText(Path.Combine(pack, "Game", "version.txt"), r.Version.ToString());
             StopIfCancelled();
             if (GameRunning()) throw new Exception("Close the game first, then try again.");
             say(100, "Installing...");
             Swap(pack);
+            Remember(r);
         }
         finally { TryDelete(Work); }
     }
@@ -186,13 +221,18 @@ static class Updater
         TryDelete(OldGame);
         if (File.Exists(OldLauncher)) File.Delete(OldLauncher);
         bool gameMoved = false, meMoved = false;
+        // An older version brings an older launcher that may not be able to switch back, so the newer launcher always stays.
+        bool newLauncher = !File.Exists(me) || LauncherVersion(Path.Combine(pack, LauncherName)) > LauncherVersion(me);
         try
         {
             if (Directory.Exists(Game)) { Directory.Move(Game, OldGame); gameMoved = true; }
             Directory.Move(Path.Combine(pack, "Game"), Game);
             // Windows lets a running program be renamed, so the launcher can replace itself.
-            if (File.Exists(me)) { File.Move(me, OldLauncher); meMoved = true; }
-            File.Move(Path.Combine(pack, LauncherName), me);
+            if (newLauncher)
+            {
+                if (File.Exists(me)) { File.Move(me, OldLauncher); meMoved = true; }
+                File.Move(Path.Combine(pack, LauncherName), me);
+            }
         }
         catch (Exception e)
         {
@@ -205,6 +245,12 @@ static class Updater
             throw new Exception("The files could not be replaced, so your old version was kept.\n\n" + e.Message);
         }
         try { File.Copy(Path.Combine(pack, "How to play.txt"), Path.Combine(Root, "How to play.txt"), true); } catch { }
+    }
+
+    static Version LauncherVersion(string exe)
+    {
+        FileVersionInfo i = FileVersionInfo.GetVersionInfo(exe);
+        return new Version(i.FileMajorPart, i.FileMinorPart, i.FileBuildPart, i.FilePrivatePart);
     }
 
     public static void Restart()

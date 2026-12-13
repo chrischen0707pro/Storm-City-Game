@@ -4,4 +4,4 @@ param([switch]$Test)
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $out = "$here\Storm City.exe"; $extra = @()
 if ($Test) { $out = "$here\test\Storm City.exe"; $extra = '/define:TEST'; New-Item -ItemType Directory -Force "$here\test" | Out-Null }
-& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /platform:anycpu /optimize+ $extra "/win32icon:$here\icon.ico" /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Web.Extensions.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll "/out:$out" "$here\Launcher.cs" "$here\Updater.cs"
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /platform:anycpu /optimize+ $extra "/win32icon:$here\icon.ico" /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Web.Extensions.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll "/out:$out" "$here\Launcher.cs" "$here\Updater.cs" "$here\Names.cs"
