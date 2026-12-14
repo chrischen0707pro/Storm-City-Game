@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Storm City")]
 [assembly: AssemblyProduct("Storm City")]
-[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyVersion("1.3.0.0")]
 
 class Launcher : Form
 {
@@ -26,6 +26,7 @@ class Launcher : Form
     readonly Button skip;
     readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
     readonly ComboBox pickVersion = new ComboBox();
+    readonly LookPanel look = new LookPanel();
     Release release; // the version to switch to, or null when the chosen one is already installed
     bool updating;
 
@@ -37,6 +38,8 @@ class Launcher : Form
         if (Array.IndexOf(args, "--shortcut") >= 0) { MakeShortcut(); return; }
 #if TEST
         if (Array.IndexOf(args, "--names") >= 0) { Environment.Exit(Names.SelfTest()); }
+        int sh = Array.IndexOf(args, "--sheet");
+        if (sh >= 0) { Sheet(args[sh + 1]); return; }
 #endif
         using (Mutex one = new Mutex(false, "StormCityLauncher"))
         {
@@ -51,10 +54,24 @@ class Launcher : Form
         }
     }
 
+#if TEST
+    // pictures of some outfits and of the window, to check them by eye
+    static void Sheet(string file)
+    {
+        int[][] fits = { new int[] { 0, 0, 1, 0, 0, 1 }, new int[] { 1, 1, 0, 1, 1, 3 }, new int[] { 4, 2, 4, 0, 2, 2 }, new int[] { 5, 4, 5, 1, 0, 0 }, new int[] { 6, 5, 6, 2, 4, 4 }, new int[] { 7, 3, 7, 0, 3, 1 } };
+        using (Bitmap b = new Bitmap(1800, 440))
+        {
+            using (Graphics g = Graphics.FromImage(b)) { g.Clear(Color.FromArgb(28, 34, 48)); for (int i = 0; i < 6; i++) g.DrawImage(Look.Draw(fits[i]), i * 300, 0, 300, 440); }
+            b.Save(file);
+        }
+        using (Launcher l = new Launcher()) using (Bitmap b = new Bitmap(l.Width, l.Height)) { l.Show(); for (int i = 0; i < 6; i++) l.look.Change(2, 1); Application.DoEvents(); using (Form f = l.look.Wins()) using (Bitmap c = new Bitmap(f.Width, f.Height)) { f.Show(); Application.DoEvents(); f.DrawToBitmap(c, new Rectangle(0, 0, f.Width, f.Height)); c.Save(file + ".wins.png"); } l.DrawToBitmap(b, new Rectangle(0, 0, l.Width, l.Height)); b.Save(file + ".window.png"); }
+    }
+#endif
+
     Launcher()
     {
         Text = "Storm City";
-        ClientSize = new Size(460, 534);
+        ClientSize = new Size(1000, 534);
         FormBorderStyle = FormBorderStyle.FixedSingle;
         MaximizeBox = false;
         StartPosition = FormStartPosition.CenterScreen;
@@ -124,6 +141,9 @@ class Launcher : Form
         };
         Button quit = AddButton("Close", 472, 40, Color.FromArgb(62, 70, 90), Color.White, 10);
         quit.Click += delegate { Close(); };
+
+        look.Location = new Point(460, 0);
+        Controls.Add(look);
 
         timer.Interval = 2000;
         timer.Tick += delegate { ShowSteam(); };
@@ -293,7 +313,7 @@ class Launcher : Form
             info.WorkingDirectory = Path.GetDirectoryName(GameExe);
             info.UseShellExecute = false;
             // Names.Problem allows only letters, numbers, spaces, - and _ so nothing else can get into this line
-            info.Arguments = "-ChaserName=\"" + Names.Tidy(who.Text) + "\"";
+            info.Arguments = "-ChaserName=\"" + Names.Tidy(who.Text) + "\" -Outfit=" + look.Code();
             // 480 is Valve's public test id ("Spacewar"), not a key
             info.EnvironmentVariables["SteamAppId"] = "480";
             Process.Start(info);

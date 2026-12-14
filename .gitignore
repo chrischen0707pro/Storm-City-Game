@@ -8,3 +8,6 @@
 !launcher/build.ps1
 !launcher/icon.ico
 !launcher/Names.cs
+!launcher/Look.cs
+!launcher/look/
+!launcher/look/*.png
