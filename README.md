@@ -6,7 +6,7 @@ A storm chasing game for Windows. Drive through the city, track storms on the ra
 
 **[Download Storm City](https://github.com/chrischen0707pro/Storm-City-Game/releases/latest/download/Storm-City-Game.zip)** (426 MB)
 
-1. Click the download link above.
+1. Click the download link above and download the latest version.
 2. Right-click the zip and choose **Extract All**.
 3. Open the folder and run **Storm City.exe**.
 4. Press **Add desktop shortcut** if you want an icon on your desktop, then press **Play**.
@@ -28,7 +28,3 @@ Since version 1.3 you can also design your character in the launcher, and achiev
 
 Steam shows the game as "Spacewar". That is Valve's test name for games that are not on the Steam store.
 Everyone needs the same version of the game.
-
-## What is in this repo
-
-Only the launcher's source code and this guide. The game is in Releases. There are no API keys or passwords here.
