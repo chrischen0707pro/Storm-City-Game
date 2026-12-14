@@ -2,6 +2,8 @@
 
 A storm chasing game for Windows. Drive through the city, track storms on the radar and get close to tornadoes, alone or with up to 8 players.
 
+(GAME IS STILL UNDER DEVELOPMENT)
+
 ## Download and play
 
 **[Download Storm City](https://github.com/chrischen0707pro/Storm-City-Game/releases/latest/download/Storm-City-Game.zip)** (426 MB)
