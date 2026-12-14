@@ -28,5 +28,3 @@ Since version 1.3 you can also design your character in the launcher, and achiev
 3. The host presses **Tab** and shares the 7 character code.
 4. Friends choose **Join a friend** and type the code.
 
-Steam shows the game as "Spacewar". That is Valve's test name for games that are not on the Steam store.
-Everyone needs the same version of the game.
