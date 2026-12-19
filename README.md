@@ -21,6 +21,8 @@ The launcher checks this page for a newer version each time you open it. Press *
 
 Since version 1.3 you can also design your character in the launcher, and achievements unlock more items. Since version 1.2 you can pick your name and choose any released version under **Game version**. Everyone who plays together needs the same version.
 
+See the [change log](CHANGELOG.md) for everything that is new in each version.
+
 ## Play with friends
 
 1. Everyone opens Steam and signs in. A free account is enough, and you do not need to buy anything.

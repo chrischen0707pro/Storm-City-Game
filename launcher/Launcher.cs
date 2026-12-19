@@ -89,12 +89,13 @@ class Launcher : Form
         news.Font = new Font("Segoe UI", 10);
         news.ForeColor = Color.FromArgb(175, 184, 205);
         Controls.Add(news);
-        bar.SetBounds(30, 154, 400, 8);
+        bar.SetBounds(30, 148, 400, 8);
         bar.Visible = false;
         Controls.Add(bar);
 
         Label whoTitle = new Label();
         whoTitle.Text = "Your name"; whoTitle.SetBounds(30, 172, 90, 24);
+        AddLabel("(Doesn't work in 1.1 and below.)", 30, 157, 8, Color.FromArgb(175, 184, 205));
         whoTitle.Font = new Font("Segoe UI", 10, FontStyle.Bold); whoTitle.ForeColor = Color.White;
         Controls.Add(whoTitle);
         whoHelp.SetBounds(120, 172, 310, 24);
@@ -134,6 +135,10 @@ class Launcher : Form
         skip.Visible = false;
         skip.Click += delegate { Play(); };
         Button cut = AddButton("Add desktop shortcut", 420, 40, Color.FromArgb(62, 70, 90), Color.White, 10);
+        cut.Width = 195;
+        Button log = AddButton("Change log", 420, 40, Color.FromArgb(62, 70, 90), Color.White, 10);
+        log.SetBounds(235, 420, 195, 40);
+        log.Click += delegate { using (Form f = Changes.Window()) f.ShowDialog(this); };
         cut.Click += delegate
         {
             try { MakeShortcut(); MessageBox.Show(this, "Storm City is now on your desktop.", "Storm City"); }

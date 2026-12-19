@@ -155,6 +155,7 @@ class LookPanel : Panel
         Size = new Size(540, 534); BackColor = Color.FromArgb(28, 34, 48);
         worn = Look.Load(got); shown = (int[])worn.Clone();
         Write("Your character", 20, 24, 14, Color.White);
+        Write("(Only works in update 1.3 or higher.)", 21, 49, 9, Soft);
         face.SetBounds(6, 66, Look.Width, Look.Height); Controls.Add(face);
         for (int i = 0; i < Look.Slots.Length; i++)
         {

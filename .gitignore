@@ -11,3 +11,5 @@
 !launcher/Look.cs
 !launcher/look/
 !launcher/look/*.png
+!launcher/Changes.cs
+!CHANGELOG.md
