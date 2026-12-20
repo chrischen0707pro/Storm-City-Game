@@ -1,5 +1,42 @@
 # Storm City change log
 
+## Version 1.4 (December 19, 2026)
+
+### New
+- Tornadoes form like real ones. A wall cloud comes first, then the funnel lowers part of the way while dust spins up on the ground, then it touches down. At the end it thins into a rope and lifts away. Some storms make several tornadoes in a row, and some funnels never touch down. Most tornadoes are weak and short, and violent ones are rare.
+- Real tornado shapes: rope, cone, stovepipe, wedge, multi-vortex and rain-wrapped, each with its own look. Tornadoes suck air in along the ground and rip debris off roofs.
+- Buildings really collapse: the building itself breaks, tips over and falls apart instead of swapping to a ruined model.
+- Lobby furniture (sofas, tables, chairs, plants) can be pushed around by cars and wind.
+- Your hat can blow off in strong wind. You get it back when you die or go to sleep.
+- In a tornado you can fall over and get dragged head-first or feet-first.
+- Sleeping resets the whole city: buildings, broken props, windows and doors come back.
+- Building sounds: windows shatter, buildings creak, crack and crash down.
+- New main menu with the starter storm car driving toward a tornado. Main menu music and 5 new music tracks.
+- Car: tire upgrades, real aerodynamics, armor that adds weight and can tear off in strong wind. Ramming another car knocks it back.
+- Helicopter: buy one for $30,000 in the Aviation app, with engine, hull and stabilizer upgrades.
+- Drone ($2,500): press U in the garage or a car to fly a camcorder drone that records storm data. Other players see it.
+- Furniture app: 12 items for 6 garage slots.
+- Shared crew credit card in the Bank app. Everyone keeps their own cash.
+- Crouch (hold C or Left Ctrl) and unlimited sprint.
+- City life: pigeons, people who go inside lobbies and shelter from storms, and city sounds.
+- Launcher: a Change log button that shows what changed in each version, and notes on which versions the character screen and names work in.
+
+### Changed
+- Probes cost a flat $60 and take 3 seconds to place or pick up.
+- Buildings shelter you from the wind.
+- Falling from high up hurts, and gravity is stronger.
+- The game saves every 20 seconds and whenever you leave.
+- Crashing into a building sets your car on fire. Storm damage makes it OVERLOAD and shatter instead.
+- Traffic slows down and speeds up smoothly.
+- Settings apply and save right away.
+- The scanner says "too weak for tornado" when your instrument can't read it.
+- Better frame rate, especially with a tornado in town.
+
+### Fixed
+- Car wheels no longer come off in multiplayer.
+- Players no longer turn invisible getting into a car.
+- The garage door no longer closes on people.
+- Many error messages that slowed the game down.
 ## Version 1.3 (December 13, 2026)
 
 ### New
