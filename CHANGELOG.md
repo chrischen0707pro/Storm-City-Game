@@ -22,6 +22,7 @@
 - Launcher: a Change log button that shows what changed in each version, and notes on which versions the character screen and names work in.
 
 ### Changed
+- Sleeping also clears all storms and the weather starts calm.
 - Probes cost a flat $60 and take 3 seconds to place or pick up.
 - Buildings shelter you from the wind.
 - Falling from high up hurts, and gravity is stronger.
@@ -33,6 +34,11 @@
 - Better frame rate, especially with a tornado in town.
 
 ### Fixed
+- The hospital is back, and so are the probe model, roadblocks, utility boxes and scenic models.
+- Storms can no longer destroy the hospital or the garage.
+- You only fall over and get dragged when a storm's wind is on you. Sprint-jumping no longer makes you dive.
+- Taking money off the shared card works. It no longer loses the money.
+- Less lag: no more hitch every second, and townspeople check for cars less often.
 - Car wheels no longer come off in multiplayer.
 - Players no longer turn invisible getting into a car.
 - The garage door no longer closes on people.
