@@ -1,5 +1,23 @@
 # Storm City change log
 
+## Version 1.5 (December 20, 2026)
+
+### New
+- Voice chat is always on, no push-to-talk key. Press V for the voice menu: mute, deafen, and pick your speakers (the mic is your Windows default mic; the menu has a button for Windows sound settings).
+- A mic icon on the screen, between the car panel and the controls. It is green when on, red when muted or deafened, and blue while your mic hears you.
+- Everything free-standing in lobbies can now be hit by cars: desks, counters, shelves, benches, fridges, arcade machines, display cases and more.
+- The game picks a graphics level for your PC the first time it starts. You can still change it in Settings.
+- New icon for the game and the launcher.
+
+### Changed
+- The phone no longer turns the camera to face the car or switches to first person.
+- You only fall over and get dragged when strong storm wind is really pushing you.
+
+### Fixed
+- Much better frame rate, mostly in storms: lighter wind and physics maths, flying debris no longer redraws shadows, far objects are not drawn, and the map uses less work.
+- Far less stutter when driving or near storms: people, birds and lobby furniture no longer appear all at once.
+- Furniture no longer sits inside the walls of houses and buildings.
+- Multiplayer: players no longer turn invisible, parked cars no longer slide away, the host picks the car everyone sees, car armor stays on the shared car, and money is no longer lost when you leave and rejoin.
 ## Version 1.4 (December 19, 2026)
 
 ### New
