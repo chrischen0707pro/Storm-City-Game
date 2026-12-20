@@ -95,7 +95,7 @@ class Launcher : Form
 
         Label whoTitle = new Label();
         whoTitle.Text = "Your name"; whoTitle.SetBounds(30, 172, 90, 24);
-        AddLabel("(Doesn't work in 1.1 and below.)", 30, 157, 8, Color.FromArgb(175, 184, 205));
+        AddLabel("(Doesn't work in 1.1)", 30, 157, 8, Color.FromArgb(175, 184, 205));
         whoTitle.Font = new Font("Segoe UI", 10, FontStyle.Bold); whoTitle.ForeColor = Color.White;
         Controls.Add(whoTitle);
         whoHelp.SetBounds(120, 172, 310, 24);
