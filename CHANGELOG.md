@@ -1,5 +1,34 @@
 # Storm City change log
 
+## Version 1.6 (December 21, 2026)
+
+### New
+- Flashlight: press F on foot to turn it on or off. It points where you look, and friends see it too. Next to a car or helicopter, F still gets you in.
+- Builds on your car are part of the car: if a panel hits a wall, pole, car or person, it counts as the car hitting it.
+- Press R in the garage to bring the car back when nobody is in it.
+- When a car blows up or cracks apart, everyone in it or close to it is knocked out. A countdown warns you when you are near.
+- When one player goes to sleep, everyone sleeps.
+- Townspeople work at counters and sit in lobbies and restaurants. They walk in and out through the entrances, and the doors slide open for them.
+- Probe labels show which probes are yours and which are your friends', with their name.
+- Voice volume slider on the voice chat page (press V). One slider makes all other players louder or quieter, up to 300%.
+
+### Changed
+- The drone has no range limit and no longer flies home. Press U to put it away.
+- The host now keeps track of car damage, fire and torn-off parts, so everyone sees the same car.
+- Probe upgrades: the auto uplink has one level and sends probe data every second. Tire upgrades moved to the car.
+- A broken probe is destroyed, along with the data inside it.
+- Furniture in the garage is solid; you can no longer walk through it.
+- Jumping swings both arms forward and up over your head.
+- Traffic cars slow down smoothly instead of stopping instantly when you get in front of them.
+- Brakes and sideways grip on cars are stronger.
+
+### Fixed
+- The stutter every few seconds while driving through the city during a storm.
+- Cars no longer slide or shoot up when a panel stands sideways on them.
+- The city resets properly when you sleep.
+- Townspeople no longer float after a storm lifts them, walk through lobby walls, appear inside buildings or get stuck on fences.
+- Lobbies have their furniture again.
+- Hay bales and speed signs knocked over by storms fall properly.
 ## Version 1.5 (December 20, 2026)
 
 ### New
