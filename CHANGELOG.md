@@ -10,7 +10,7 @@
 - The radar map shows the airport, and you can zoom out further.
 
 ### Changed
-- Probes cost $60 each. You get the $60 back when you pick one up, and also when you leave one behind on the two new maps.
+- (Updated download) Every probe you place costs $60, and you do not get it back when you pick the probe up. In the first 2.0 download the money came back, so probes were free.
 - The "More probes" upgrade is gone and what you paid for it is given back. Everyone can have 4 probes out at once.
 - "Open this game to friends" keeps you on the map you are on.
 - Panels on the car move with it when you switch to another car body.
