@@ -23,6 +23,8 @@
 - Brakes and sideways grip on cars are stronger.
 
 ### Fixed
+- (Updated download) You sit in the car seat again. In the first 1.6 download your character was on the ground under the car while driving.
+- (Updated download) Storms no longer hurt you directly while you sit in the car.
 - The stutter every few seconds while driving through the city during a storm.
 - Cars no longer slide or shoot up when a panel stands sideways on them.
 - The city resets properly when you sleep.
