@@ -1,5 +1,33 @@
 # Storm City change log
 
+## Version 2.0 (December 22, 2026)
+
+### New
+- An airport outside the city with a plane to two new maps. A ticket costs $100,000 per player, and the plane leaves when everyone has a ticket to the same place and is on board. The flight home is free.
+- Tornado Valley: a big, open field map. Tornadoes are 2.5 times stronger there and come 1.5 times more often.
+- Ember Forest: a dense, hilly forest with about 166,000 trees. Lightning sets trees on fire, and a tornado that crosses a fire becomes a fire tornado that spreads the fire and does 2.5 times more damage to cars.
+- Ember Forest has a hospital next to the garage, with a helicopter on the roof and an elevator up to it. The radar stands on the tallest hill.
+- The radar map shows the airport, and you can zoom out further.
+
+### Changed
+- Probes cost $60 each. You get the $60 back when you pick one up, and also when you leave one behind on the two new maps.
+- The "More probes" upgrade is gone and what you paid for it is given back. Everyone can have 4 probes out at once.
+- "Open this game to friends" keeps you on the map you are on.
+- Panels on the car move with it when you switch to another car body.
+- If you are knocked out while flying the drone, the drone is put away.
+
+### Fixed
+- Playing together: when the driver leaves, the car stays with its panels and the other players keep their characters. All panels stay on the car when you change drivers.
+- Your money no longer goes back to an older amount when you rejoin a friend's game.
+- Refunds for panels go to the player who paid for them.
+- Friends can drive when the host owns the pickup.
+- Video jobs can be finished and pay out. You film from the helicopter.
+- Passengers can jump out of a burning car that is still moving.
+- An old fall no longer hurts you again after a revive or the hospital.
+- The Aviation app no longer has a hidden row that takes $2,500.
+- Less stutter when buildings fall.
+- Many smaller bugs.
+
 ## Version 1.6 (December 21, 2026)
 
 ### New
