@@ -1,5 +1,15 @@
 # Storm City change log
 
+## Version 2.1 (December 22, 2026)
+
+### Changed
+- When you join a friend's game, your progress there belongs to that save. You get it back every time you join the same save again. Saves made before 2.1 keep working the way they did, so nobody loses anything. Your clothes, achievements and settings always stay with you.
+
+### Fixed
+- A new save really starts from zero for everyone. Before, players who joined brought their old money, probes and upgrades into it.
+- When you replace a save, the old one is gone right away. Before, Continue could bring it back if you closed the game in the first minute.
+- Pressing U puts the drone away. Before, a new drone came out at the same moment.
+
 ## Version 2.0 (December 22, 2026)
 
 ### New
