@@ -11,6 +11,7 @@
 
 ### Changed
 - (Updated download) Every probe you place costs $60, and you do not get it back when you pick the probe up. In the first 2.0 download the money came back, so probes were free.
+- (Updated download) If you joined a friend's game and got out of the car, your body could end up far away from the camera. Fixed.
 - The "More probes" upgrade is gone and what you paid for it is given back. Everyone can have 4 probes out at once.
 - "Open this game to friends" keeps you on the map you are on.
 - Panels on the car move with it when you switch to another car body.
